@@ -11,7 +11,7 @@
 ## Стенд (ізольований, без маршруту назовні)
 `stand/`. Запуск на хості з Docker:
 ```
-docker network create --driver bridge --internal jsnet
+docker network create --driver bridggit remote get-url origine --internal jsnet
 docker run -d --name juiceshop --network jsnet bkimminich/juice-shop:v20.5.0
 ```
 

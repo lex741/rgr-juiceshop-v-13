@@ -1,0 +1,14 @@
+# V6 — захардкоджені секрети (витяг автоматичних сканерів)
+
+## semgrep (artifacts/semgrep.sarif) — ГОЛОВНИЙ доказ V6
+  lib/insecurity.ts:42   rule = hardcoded-hmac-key      (CWE-798)
+  lib/insecurity.ts:21   rule = hardcoded-rsa-private-key (CWE-321)
+Код (рядок 42):
+  export const hmac = (data) => crypto.createHmac('sha256', 'pa4qacea4VK9t9nGv7yZtwmj').update(data).digest('hex')
+
+## gitleaks (artifacts/gitleaks.json) — додатковий доказ (приватний ключ підпису JWT)
+  lib/insecurity.ts:21   rule = private-key
+  (HMAC-ключ рядка 42 gitleaks НЕ детектує — його ловить semgrep вище)
+
+Разом: обидва захардкоджені секрети (приватний RSA-ключ і HMAC-ключ) зафіксовано
+автоматичними інструментами на етапі 2; після виправлення gitleaks по lib/ -> "no leaks".
